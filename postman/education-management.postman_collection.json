@@ -1,0 +1,312 @@
+{
+  "info": {
+    "_postman_id": "e4f3b8d2-0000-4a1b-9c3d-abcdef123456",
+    "name": "Education Management - Backend API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Core backend endpoints for the Multi-Institute Education Management System. Import this collection and set the baseUrl and token variables."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "instituteId", "value": "", "type": "string" },
+    { "key": "studentId", "value": "", "type": "string" },
+    { "key": "teacherId", "value": "", "type": "string" },
+    { "key": "courseId", "value": "", "type": "string" },
+    { "key": "feePlanId", "value": "", "type": "string" },
+    { "key": "paymentId", "value": "", "type": "string" },
+    { "key": "salaryRuleId", "value": "", "type": "string" },
+    { "key": "salaryPaymentId", "value": "", "type": "string" },
+    { "key": "attendanceId", "value": "", "type": "string" },
+    { "key": "marksId", "value": "", "type": "string" },
+    { "key": "userId", "value": "", "type": "string" },
+    { "key": "auditId", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Admin\",\n  \"email\": \"admin@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"superadmin\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/auth/register", "host": ["{{baseUrl}}"], "path": ["api","auth","register"] }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password123\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api","auth","login"] }
+      }
+    },
+    {
+      "name": "Auth - Me",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/auth/me", "host": ["{{baseUrl}}"], "path": ["api","auth","me"] } }
+    },
+    {
+      "name": "Institutes - List",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/institutes", "host": ["{{baseUrl}}"], "path": ["api","institutes"] } }
+    },
+    {
+      "name": "Institutes - Get",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/institutes/{{instituteId}}", "host": ["{{baseUrl}}"], "path": ["api","institutes","{{instituteId}}"] } }
+    },
+    {
+      "name": "Institutes - Create",
+      "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Demo Institute\",\n  \"address\": \"123 Main St\",\n  \"contact\": \"+1234567890\",\n  \"academicYear\": \"2026-2027\"\n}" }, "url": { "raw": "{{baseUrl}}/api/institutes", "host": ["{{baseUrl}}"], "path": ["api","institutes"] } }
+    },
+    {
+      "name": "Students - List",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/students", "host": ["{{baseUrl}}"], "path": ["api","students"] } }
+    },
+    {
+      "name": "Students - Get",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/students/{{studentId}}", "host": ["{{baseUrl}}"], "path": ["api","students","{{studentId}}"] } }
+    },
+    {
+      "name": "Students - Create",
+      "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ], "body": { "mode": "raw", "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"phone\": \"+123456789\",\n  \"course\": \"{{courseId}}\",\n  \"batch\": \"{{batchId}}\",\n  \"institute\": \"{{instituteId}}\"\n}" }, "url": { "raw": "{{baseUrl}}/api/students", "host": ["{{baseUrl}}"], "path": ["api","students"] } }
+    },
+    {
+      "name": "Students - Block/Unblock",
+      "request": { "method": "PATCH", "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ], "body": { "mode": "raw", "raw": "{\n  \"blocked\": true,\n  \"reason\": \"Unpaid fees\"\n}" }, "url": { "raw": "{{baseUrl}}/api/students/{{studentId}}/block", "host": ["{{baseUrl}}"], "path": ["api","students","{{studentId}}","block"] } }
+    },
+    {
+      "name": "Teachers - List/Create",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/teachers", "host": ["{{baseUrl}}"], "path": ["api","teachers"] } }
+    },
+    {
+      "name": "Courses - List/Create",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/courses", "host": ["{{baseUrl}}"], "path": ["api","courses"] } }
+    },
+    {
+      "name": "FeePlans (fees) - List/Create",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/fees", "host": ["{{baseUrl}}"], "path": ["api","fees"] } }
+    },
+    {
+      "name": "Payments - List/Create",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/payments", "host": ["{{baseUrl}}"], "path": ["api","payments"] } }
+    },
+    {
+      "name": "SalaryRules - List/Create",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/salary", "host": ["{{baseUrl}}"], "path": ["api","salary"] } }
+    },
+    {
+      "name": "SalaryPayments - List/Create",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/salary-payments", "host": ["{{baseUrl}}"], "path": ["api","salary-payments"] } }
+    },
+    {
+      "name": "Attendance - List/Create",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/attendance", "host": ["{{baseUrl}}"], "path": ["api","attendance"] } }
+    },
+    {
+      "name": "Marks - List/Create",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/marks", "host": ["{{baseUrl}}"], "path": ["api","marks"] } }
+    },
+    {
+      "name": "Users - List/Create",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/users", "host": ["{{baseUrl}}"], "path": ["api","users"] } }
+    },
+    {
+      "name": "Students - Due",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/students/due", "host": ["{{baseUrl}}"], "path": ["api","students","due"] } }
+    },
+    {
+      "name": "Students - Blocked",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/students/blocked", "host": ["{{baseUrl}}"], "path": ["api","students","blocked"] } }
+    },
+    {
+      "name": "Payments - Due",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/payments/due", "host": ["{{baseUrl}}"], "path": ["api","payments","due"] } }
+    },
+    {
+      "name": "Payments - Search",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/payments/search?invoiceNumber=INV123&from=2026-05-01&to=2026-05-31", "host": ["{{baseUrl}}"], "path": ["api","payments","search"], "query": [ { "key": "invoiceNumber", "value": "INV123" }, { "key": "from", "value": "2026-05-01" }, { "key": "to", "value": "2026-05-31" } ] } }
+    },
+    {
+      "name": "SalaryPayments - Pending",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/salary-payments/pending", "host": ["{{baseUrl}}"], "path": ["api","salary-payments","pending"] } }
+    },
+    {
+      "name": "SalaryPayments - Report",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/salary-payments/report?month=2026-05&status=pending", "host": ["{{baseUrl}}"], "path": ["api","salary-payments","report"], "query": [ { "key": "month", "value": "2026-05" }, { "key": "status", "value": "pending" } ] } }
+    },
+    {
+      "name": "Reports - Dashboard",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/reports/dashboard", "host": ["{{baseUrl}}"], "path": ["api","reports","dashboard"] } }
+    },
+    {
+      "name": "Reports - Fees Collection",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/reports/fees/collection?from=2026-05-01&to=2026-05-31", "host": ["{{baseUrl}}"], "path": ["api","reports","fees","collection"], "query": [ { "key": "from", "value": "2026-05-01" }, { "key": "to", "value": "2026-05-31" } ] } }
+    },
+    {
+      "name": "Reports - Fees Due",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/reports/fees/due", "host": ["{{baseUrl}}"], "path": ["api","reports","fees","due"] } }
+    },
+    {
+      "name": "Reports - Salary",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/reports/salary?month=2026-05", "host": ["{{baseUrl}}"], "path": ["api","reports","salary"], "query": [ { "key": "month", "value": "2026-05" } ] } }
+    },
+    {
+      "name": "Reports - Students Blocked",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/reports/students/blocked", "host": ["{{baseUrl}}"], "path": ["api","reports","students","blocked"] } }
+    },
+    {
+      "name": "Institutes - Update",
+      "request": { "method": "PATCH", "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Demo Institute Updated\"\n}" }, "url": { "raw": "{{baseUrl}}/api/institutes/{{instituteId}}", "host": ["{{baseUrl}}"], "path": ["api","institutes","{{instituteId}}"] } }
+    },
+    {
+      "name": "Institutes - Delete",
+      "request": { "method": "DELETE", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/institutes/{{instituteId}}", "host": ["{{baseUrl}}"], "path": ["api","institutes","{{instituteId}}"] } }
+    },
+    {
+      "name": "Students - Update",
+      "request": { "method": "PATCH", "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ], "body": { "mode": "raw", "raw": "{\n  \"phone\": \"+1987654321\"\n}" }, "url": { "raw": "{{baseUrl}}/api/students/{{studentId}}", "host": ["{{baseUrl}}"], "path": ["api","students","{{studentId}}"] } }
+    },
+    {
+      "name": "Students - Delete",
+      "request": { "method": "DELETE", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/students/{{studentId}}", "host": ["{{baseUrl}}"], "path": ["api","students","{{studentId}}"] } }
+    },
+    {
+      "name": "Teachers - Get",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/teachers/{{teacherId}}", "host": ["{{baseUrl}}"], "path": ["api","teachers","{{teacherId}}"] } }
+    },
+    {
+      "name": "Teachers - Create",
+      "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Jane Teacher\",\n  \"email\": \"jane@example.com\",\n  \"salaryRule\": \"{{salaryRuleId}}\"\n}" }, "url": { "raw": "{{baseUrl}}/api/teachers", "host": ["{{baseUrl}}"], "path": ["api","teachers"] } }
+    },
+    {
+      "name": "Teachers - Update",
+      "request": { "method": "PATCH", "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ], "body": { "mode": "raw", "raw": "{\n  \"status\": \"on-leave\"\n}" }, "url": { "raw": "{{baseUrl}}/api/teachers/{{teacherId}}", "host": ["{{baseUrl}}"], "path": ["api","teachers","{{teacherId}}"] } }
+    },
+    {
+      "name": "Teachers - Delete",
+      "request": { "method": "DELETE", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/teachers/{{teacherId}}", "host": ["{{baseUrl}}"], "path": ["api","teachers","{{teacherId}}"] } }
+    },
+    {
+      "name": "Courses - Get",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/courses/{{courseId}}", "host": ["{{baseUrl}}"], "path": ["api","courses","{{courseId}}"] } }
+    },
+    {
+      "name": "Courses - Create",
+      "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Math 101\",\n  \"feeAmount\": 1000\n}" }, "url": { "raw": "{{baseUrl}}/api/courses", "host": ["{{baseUrl}}"], "path": ["api","courses"] } }
+    },
+    {
+      "name": "Courses - Update",
+      "request": { "method": "PATCH", "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ], "body": { "mode": "raw", "raw": "{\n  \"feeAmount\": 1200\n}" }, "url": { "raw": "{{baseUrl}}/api/courses/{{courseId}}", "host": ["{{baseUrl}}"], "path": ["api","courses","{{courseId}}"] } }
+    },
+    {
+      "name": "Courses - Delete",
+      "request": { "method": "DELETE", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/courses/{{courseId}}", "host": ["{{baseUrl}}"], "path": ["api","courses","{{courseId}}"] } }
+    },
+    {
+      "name": "FeePlans - Get",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/fees/{{feePlanId}}", "host": ["{{baseUrl}}"], "path": ["api","fees","{{feePlanId}}"] } }
+    },
+    {
+      "name": "FeePlans - Create",
+      "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Standard Fee\",\n  \"amount\": 1000,\n  \"course\": \"{{courseId}}\"\n}" }, "url": { "raw": "{{baseUrl}}/api/fees", "host": ["{{baseUrl}}"], "path": ["api","fees"] } }
+    },
+    {
+      "name": "FeePlans - Update",
+      "request": { "method": "PATCH", "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ], "body": { "mode": "raw", "raw": "{\n  \"amount\": 1100\n}" }, "url": { "raw": "{{baseUrl}}/api/fees/{{feePlanId}}", "host": ["{{baseUrl}}"], "path": ["api","fees","{{feePlanId}}"] } }
+    },
+    {
+      "name": "FeePlans - Delete",
+      "request": { "method": "DELETE", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/fees/{{feePlanId}}", "host": ["{{baseUrl}}"], "path": ["api","fees","{{feePlanId}}"] } }
+    },
+    {
+      "name": "Payments - Get",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/payments/{{paymentId}}", "host": ["{{baseUrl}}"], "path": ["api","payments","{{paymentId}}"] } }
+    },
+    {
+      "name": "Payments - Create",
+      "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ], "body": { "mode": "raw", "raw": "{\n  \"student\": \"{{studentId}}\",\n  \"feePlan\": \"{{feePlanId}}\",\n  \"amount\": 500\n}" }, "url": { "raw": "{{baseUrl}}/api/payments", "host": ["{{baseUrl}}"], "path": ["api","payments"] } }
+    },
+    {
+      "name": "Payments - Update",
+      "request": { "method": "PATCH", "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ], "body": { "mode": "raw", "raw": "{\n  \"status\": \"partial\"\n}" }, "url": { "raw": "{{baseUrl}}/api/payments/{{paymentId}}", "host": ["{{baseUrl}}"], "path": ["api","payments","{{paymentId}}"] } }
+    },
+    {
+      "name": "Payments - Delete",
+      "request": { "method": "DELETE", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/payments/{{paymentId}}", "host": ["{{baseUrl}}"], "path": ["api","payments","{{paymentId}}"] } }
+    },
+    {
+      "name": "SalaryRules - Get",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/salary/{{salaryRuleId}}", "host": ["{{baseUrl}}"], "path": ["api","salary","{{salaryRuleId}}"] } }
+    },
+    {
+      "name": "SalaryRules - Create",
+      "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Monthly Fixed\",\n  \"type\": \"fixed\",\n  \"amount\": 20000\n}" }, "url": { "raw": "{{baseUrl}}/api/salary", "host": ["{{baseUrl}}"], "path": ["api","salary"] } }
+    },
+    {
+      "name": "SalaryRules - Update",
+      "request": { "method": "PATCH", "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ], "body": { "mode": "raw", "raw": "{\n  \"amount\": 21000\n}" }, "url": { "raw": "{{baseUrl}}/api/salary/{{salaryRuleId}}", "host": ["{{baseUrl}}"], "path": ["api","salary","{{salaryRuleId}}"] } }
+    },
+    {
+      "name": "SalaryRules - Delete",
+      "request": { "method": "DELETE", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/salary/{{salaryRuleId}}", "host": ["{{baseUrl}}"], "path": ["api","salary","{{salaryRuleId}}"] } }
+    },
+    {
+      "name": "SalaryPayments - Get",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/salary-payments/{{salaryPaymentId}}", "host": ["{{baseUrl}}"], "path": ["api","salary-payments","{{salaryPaymentId}}"] } }
+    },
+    {
+      "name": "SalaryPayments - Create",
+      "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ], "body": { "mode": "raw", "raw": "{\n  \"teacher\": \"{{teacherId}}\",\n  \"month\": \"2026-05\",\n  \"amount\": 20000\n}" }, "url": { "raw": "{{baseUrl}}/api/salary-payments", "host": ["{{baseUrl}}"], "path": ["api","salary-payments"] } }
+    },
+    {
+      "name": "SalaryPayments - Update",
+      "request": { "method": "PATCH", "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ], "body": { "mode": "raw", "raw": "{\n  \"status\": \"approved\"\n}" }, "url": { "raw": "{{baseUrl}}/api/salary-payments/{{salaryPaymentId}}", "host": ["{{baseUrl}}"], "path": ["api","salary-payments","{{salaryPaymentId}}"] } }
+    },
+    {
+      "name": "SalaryPayments - Delete",
+      "request": { "method": "DELETE", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/salary-payments/{{salaryPaymentId}}", "host": ["{{baseUrl}}"], "path": ["api","salary-payments","{{salaryPaymentId}}"] } }
+    },
+    {
+      "name": "Attendance - Create",
+      "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ], "body": { "mode": "raw", "raw": "{\n  \"type\": \"student\",\n  \"date\": \"2026-05-23\",\n  \"status\": \"present\",\n  \"student\": \"{{studentId}}\"\n}" }, "url": { "raw": "{{baseUrl}}/api/attendance", "host": ["{{baseUrl}}"], "path": ["api","attendance"] } }
+    },
+    {
+      "name": "Attendance - Update",
+      "request": { "method": "PATCH", "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ], "body": { "mode": "raw", "raw": "{\n  \"status\": \"absent\"\n}" }, "url": { "raw": "{{baseUrl}}/api/attendance/{{attendanceId}}", "host": ["{{baseUrl}}"], "path": ["api","attendance","{{attendanceId}}"] } }
+    },
+    {
+      "name": "Marks - Create",
+      "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ], "body": { "mode": "raw", "raw": "{\n  \"student\": \"{{studentId}}\",\n  \"subject\": \"Math\",\n  \"score\": 88\n}" }, "url": { "raw": "{{baseUrl}}/api/marks", "host": ["{{baseUrl}}"], "path": ["api","marks"] } }
+    },
+    {
+      "name": "Marks - Update",
+      "request": { "method": "PATCH", "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ], "body": { "mode": "raw", "raw": "{\n  \"score\": 90\n}" }, "url": { "raw": "{{baseUrl}}/api/marks/{{marksId}}", "host": ["{{baseUrl}}"], "path": ["api","marks","{{marksId}}"] } }
+    },
+    {
+      "name": "Users - Get",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/users/{{userId}}", "host": ["{{baseUrl}}"], "path": ["api","users","{{userId}}"] } }
+    },
+    {
+      "name": "Users - Create",
+      "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Support\",\n  \"email\": \"support@example.com\",\n  \"role\": \"accounts\"\n}" }, "url": { "raw": "{{baseUrl}}/api/users", "host": ["{{baseUrl}}"], "path": ["api","users"] } }
+    },
+    {
+      "name": "Users - Update",
+      "request": { "method": "PATCH", "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ], "body": { "mode": "raw", "raw": "{\n  \"role\": \"manager\"\n}" }, "url": { "raw": "{{baseUrl}}/api/users/{{userId}}", "host": ["{{baseUrl}}"], "path": ["api","users","{{userId}}"] } }
+    },
+    {
+      "name": "Users - Delete",
+      "request": { "method": "DELETE", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/users/{{userId}}", "host": ["{{baseUrl}}"], "path": ["api","users","{{userId}}"] } }
+    },
+    {
+      "name": "Audit - Get",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/audit/{{auditId}}", "host": ["{{baseUrl}}"], "path": ["api","audit","{{auditId}}"] } }
+    },
+    {
+      "name": "Audit - Create",
+      "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ], "body": { "mode": "raw", "raw": "{\n  \"entity\": \"Test\",\n  \"action\": \"create\",\n  \"details\": {}\n}" }, "url": { "raw": "{{baseUrl}}/api/audit", "host": ["{{baseUrl}}"], "path": ["api","audit"] } }
+    },
+    {
+      "name": "Audit - List",
+      "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/audit", "host": ["{{baseUrl}}"], "path": ["api","audit"] } }
+    }
+  ]
+}
